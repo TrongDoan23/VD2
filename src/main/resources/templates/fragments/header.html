@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+<nav>
+    <a th:href="@{/}">UTEShop</a>
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <img th:src="@{${#strings.isEmpty(#authentication.principal.images) ? '/images/avatar-default.png' : #authentication.principal.images}}"
+             alt="Avatar" width="40" height="40">
+        <span th:text="${#authentication.principal.fullName}">Họ tên</span>
+        <span th:text="'(' + ${#authentication.principal.username} + ')'">(username)</span>
+        <span th:text="${#authentication.principal.email}">email</span>
+        <span th:text="${#authentication.principal.role}">ROLE_USER</span>
+        <form th:action="@{/logout}" method="post"><button type="submit">Đăng xuất</button></form>
+    </div>
+</nav>
+</header>
+</body>
+</html>
